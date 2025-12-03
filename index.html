@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Meenakshi Verma — Portfolio</title>
+
+  <style>
+   
+    :root{
+      --bg:#ffffff;                  /* main white for elements like cards */
+      --page:#eef6f9;                /* light soft blue background for the page */
+      --card:#ffffff;                 /* card background */
+      --muted:#4b5563;               /* slightly darker muted text */
+      --accent:#4f46e5;              /* accent color */
+      --glass:#f1f5f9;               /* subtle glassy background for tags */
+      --shadow: 0 6px 20px rgba(16,24,40,0.08);  /* slightly stronger shadow */
+    }
+
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Inter,system-ui,Segoe UI,Roboto,Arial;color:#0b1220;background:var(--page);-webkit-font-smoothing:antialiased;}
+    a{color:var(--accent);text-decoration:none}
+    .container{max-width:1100px;margin:28px auto;padding:0 20px}
+    .header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+    .logo{width:56px;height:56px;border-radius:12px;background:linear-gradient(135deg,var(--accent),#6d28d9);display:flex;align-items:center;justify-content:center;color:white;font-weight:700}
+    .header-text h1{margin:0;font-size:20px}
+    .header-text p{margin:4px 0 0;color:var(--muted);font-size:13px}
+    .actions{display:flex;gap:8px;align-items:center}
+    #searchInput{padding:8px 12px;border-radius:10px;border:1px solid rgba(15,23,42,0.04);width:220px}
+    #searchInput:hover {border-color: var(--accent);box-shadow: 0 0 6px rgba(79, 70, 229, 0.35);transition: all 0.2s ease;}
+    #searchInput:focus {border-color: var(--accent);box-shadow: 0 0 8px rgba(79, 70, 229, 0.45);outline: none;}
+    .btn-ghost{background:transparent;border:1px solid rgba(15,23,42,0.06);padding:8px 12px;border-radius:10px;color:var(--muted);cursor:pointer}
+    .btn-primary{background:var(--accent);color:white;border:none;padding:9px 14px;border-radius:10px;cursor:pointer}
+    #downloadResume {background-color: var(--accent);color: white;border: none;padding: 9px 14px;border-radius: 10px;cursor: pointer;font-weight: 500;transition: background 0.2s ease, transform 0.1s ease;}
+    #downloadResume:hover {background-color: #4338ca; transform: translateY(-2px);}
+    .grid{display:grid;grid-template-columns:320px 1fr;gap:24px}
+    .btn-phone { color: white;background: #4CAF50; padding: 6px 12px;border-radius: 8px;text-decoration: none;display: inline-block;font-size: 13px;font-weight: 500; transition: background 0.2s ease, transform 0.1s ease;}
+    .btn-phone:hover {background: #3e8e41; transform: translateY(-2px);}
+    .btn-email { color: white;background: #EA4335; padding: 6px 12px;border-radius: 8px;text-decoration: none;display: inline-block;font-size: 13px;font-weight: 500;transition: background 0.2s ease, transform 0.1s ease;}
+    .btn-email:hover {background: #c33d2f; transform: translateY(-2px);}
+    .btn-linkedin {padding:6px 12px;border-radius:8px;background:#0A66C2;color:white;text-decoration:none;display:inline-block;font-size:13px;font-weight:500;transition: background 0.2s ease, transform 0.1s ease;}
+    .btn-linkedin:hover {background:#084d9a;transform: translateY(-2px);}
+    .sidebar{background:var(--card);padding:18px;border-radius:14px;box-shadow:var(--shadow)}
+    .card{background:var(--card);padding:16px;border-radius:12px;margin-bottom:16px;box-shadow:var(--shadow)}
+    .muted{color:var(--muted)}
+    .skill{display:inline-block;padding:6px 10px;margin:6px 6px 0 0;border-radius:999px;background:var(--glass);font-size:13px;color:#0b1220}
+    .project-card{display:flex;gap:12px;align-items:center;padding:12px;border-radius:10px;background:linear-gradient(180deg,#ffffff, #fbfdff);cursor:pointer;border:1px solid rgba(15,23,42,0.03)}
+    .project-card:hover {transform: translateY(-3px);box-shadow: 0 10px 25px rgba(16,24,40,0.12);transition: all 0.2s ease;}
+    .project-thumb{width:88px;height:56px;border-radius:8px;object-fit:cover;flex-shrink:0}
+    .project-info h4{margin:0;font-size:15px}
+    .project-info p{margin:6px 0 0 0;color:var(--muted);font-size:13px}
+    .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+    .tag{padding:6px 10px;border-radius:999px;background:#eef2ff;color:#3730a3;cursor:pointer;border:1px solid rgba(79,70,229,0.08)}
+    .tag.active{background:linear-gradient(90deg,var(--accent),#6d28d9);color:white}
+    .modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(2,6,23,0.5);z-index:60}
+    #modalRepo {background-color: #e1e4e8; color: #24292f; padding: 8px 14px; border-radius: 8px; text-decoration: none; display: inline-block; font-size: 13px; font-weight: 500; border: 1px solid #d1d5da; transition: background 0.2s ease, transform 0.1s ease;}
+    #modalRepo:hover {background-color: #d1d5da; transform: translateY(-2px);}
+    .modal.visible{display:flex}
+    .modal-card{width:92%;max-width:720px;background:white;border-radius:12px;padding:18px;box-shadow:0 12px 40px rgba(16,24,40,0.2)}
+    .modal-header{display:flex;justify-content:space-between;align-items:center}
+    .close{background:transparent;border:none;color:var(--muted);font-size:22px;cursor:pointer}
+    footer{max-width:1100px;margin:28px auto;color:var(--muted);text-align:center;padding-bottom:28px}
+    @media (max-width:900px){.grid{grid-template-columns:1fr}.sidebar{order:2}.main{order:1}#searchInput{width:140px}}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div style="display:flex;align-items:center;gap:12px">
+       <div class="logo">
+        <img src="Meenakshi-Verma.jpeg"style="width:100%;height:100%;object-fit:cover;border-radius:12px;" /></div>
+        <div class="header-text">
+          <h1>Meenakshi Verma</h1>
+          <p>Fullstack Developer • Data Engineering • API Development</p>
+        </div>
+      </div>
+
+      <div class="actions">
+        <input id="searchInput" type="text" placeholder="Search projects or skills..." />
+        <button id="downloadResume" class="btn-ghost">Download Resume</button>
+      </div>
+    </header>
+
+    <div id="appRoot"></div>
+  </div>
+
+  <!-- Modal -->
+  <div id="modal" class="modal" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-header">
+        <div id="modalTitle"></div>
+        <button id="closeModal" class="close" aria-label="Close modal">✕</button>
+      </div>
+      <div style="margin-top:12px;display:flex;gap:12px;align-items:flex-start">
+        <img id="modalImg" src="" alt="" style="width:220px;height:140px;object-fit:cover;border-radius:8px;flex-shrink:0" />
+        <div>
+          <p id="modalDesc" class="muted"></p>
+          <div id="modalTags" class="tags" style="margin-top:10px"></div>
+          <div style="margin-top:12px;display:flex;gap:8px">
+            <a id="modalRepo" class="btn-ghost" href="#" target="_blank" rel="noopener">Repository</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>© <span id="year"></span> Meenakshi Verma — Built with care</footer>
+
+  <script>
+  // Defensive self-checks + final rendering
+  (function(){
+    // extracted data
+    const profile = {
+      name: "Meenakshi Verma",
+      title: "Fullstack Developer • Data Engineering • API Development",
+      phone: "+91-8059267777",
+      email: "meenakshivrma27@gmail.com",
+      linkedin: "https://www.linkedin.com/in/meenakshi-verma-572739217",
+      location: "Vadodara, Gujarat, India",
+      summary: "Proficient in Python, Java, C, C++. Front-end: HTML, CSS, Java. Back-end model deployment using Flask. Experienced with MySQL & MongoDB, RESTful APIs, Git/GitHub."
+    };
+
+    const projects = [ 
+      { id:1, title:"URL Shortener", desc:"A URL Shortener web application built using Python and Flask, allowing users to create shortened links and track usage. Repository contains full source code.", tags:["Python","Flask","Web"], img:"url-shortener.png", repo:"https://github.com/MeenakshiVerma25/2203031050731", demo:"#"},
+    ];
+
+    const skills = ["Python","Java","C","C++","HTML","CSS","Flask","MySQL","MongoDB","REST APIs","Git"];
+    const education = [
+      {year:"2022 - 2026", inst:"Parul University (B.Tech - CSE)", grade:"CGPA: 7.27/10"},
+      {year:"2021", inst:"Kendriya Vidyalaya no.1 Afs-1, Jamnagar (12th)", grade:"79%"},
+      {year:"2019", inst:"Delhi Public School Vasai Jamnagar (10th)", grade:"79.83%"}
+    ];
+    const experience = [
+      {period:"11 Dec 2024 - 22 Mar 2025", role:"Fullstack Developer, Tinkering Hub", details:"API development, model deployment using Flask, and DB tasks."},
+      {period:"27 Jun 2024 - 10 Nov 2024", role:"Frontend Developer, Tinkering Hub", details:"Responsive UI, integration and testing."}
+    ];
+
+    // DOM helpers
+    function $id(id){return document.getElementById(id)}
+    function create(html){ const d=document.createElement('div'); d.innerHTML=html.trim(); return d.firstElementChild }
+
+    // render main layout
+    function renderLayout(){
+      const root = $id('appRoot');
+      if(!root){ console.error('Missing #appRoot'); return; }
+
+      root.innerHTML = `
+        <div class="grid">
+          <aside class="sidebar">
+            <div class="card" id="profileCard">
+              <div style="display:flex;gap:12px;align-items:center">
+                <div style="width:64px;height:64px;border-radius:12px;overflow:hidden;"><img src="Meenakshi-Verma.jpeg" style="width:100%;height:100%;object-fit:cover;" /></div>
+                <div>
+                  <h2 style="margin:0">${profile.name}</h2>
+                  <div class="muted" style="font-size:13px;margin-top:6px">${profile.title}</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <h3>Contact</h3>
+              <p class="muted">
+                ${profile.location}<br>
+                <a href="tel:${profile.phone}" class="btn-phone">${profile.phone}</a><br>
+                <a href="https://mail.google.com/mail/?view=cm&fs=1&to=${profile.email}" target="_blank" class="btn-email">${profile.email}</a>
+                <a href="${profile.linkedin}" target="_blank" class="btn-linkedin">LinkedIn Profile</a>
+                </p>
+            </div>
+
+            <div class="card">
+              <h3>Skills</h3>
+              <div id="skillList"></div>
+            </div>
+
+            <div class="card">
+              <h3>Education</h3>
+              <div id="eduList"></div>
+            </div>
+          </aside>
+
+          <main class="main">
+            <div class="card">
+              <h3>About</h3>
+              <p class="muted">${profile.summary}</p>
+            </div>
+
+            <div class="card">
+              <h3>Experience</h3>
+              <div id="expList"></div>
+            </div>
+
+            <div class="card">
+              <h3>Projects</h3>
+              <div style="display:flex;justify-content:space-between;align-items:center">
+                <div class="muted">Filter by tag</div>
+                <div id="tagBar"></div>
+              </div>
+              <div id="projectList" style="margin-top:12px"></div>
+            </div>
+          </main>
+        </div>
+      `;
+      // populate lists
+      const skillList = $id('skillList');
+      skills.forEach(s=>{ const sp=document.createElement('span'); sp.className='skill'; sp.textContent=s; skillList.appendChild(sp); });
+
+      const eduList = $id('eduList');
+      education.forEach(e=>{ const div=document.createElement('div'); div.style.marginBottom='8px'; div.innerHTML=`<strong>${e.year}</strong><div class="muted">${e.inst} • ${e.grade}</div>`; eduList.appendChild(div); });
+
+      const expList = $id('expList');
+      experience.forEach(x=>{ const d=document.createElement('div'); d.style.marginBottom='10px'; d.innerHTML=`<strong>${x.role}</strong> <div class="muted" style="font-size:13px">${x.period}</div><p class="muted" style="margin-top:6px">${x.details}</p>`; expList.appendChild(d); });
+    }
+
+    // projects + tags + modal logic
+    function setupProjects(){
+      const projectList = $id('projectList');
+      const tagBar = $id('tagBar');
+      if(!projectList || !tagBar){ console.error('Missing projectList or tagBar'); return; }
+
+      let activeTag = 'All';
+      const tags = ['All', ...new Set(projects.flatMap(p=>p.tags))];
+
+      function renderTags(){
+        tagBar.innerHTML = '';
+        tags.forEach(t=>{
+          const btn = document.createElement('button');
+          btn.className = 'tag' + (t===activeTag?' active':'');
+          btn.textContent = t;
+          btn.addEventListener('click', ()=>{
+            activeTag = t; renderTags(); renderProjects();
+          });
+          tagBar.appendChild(btn);
+        });
+      }
+
+      function renderProjects(){
+        projectList.innerHTML = '';
+        const q = ($id('searchInput') && $id('searchInput').value.trim().toLowerCase()) || '';
+        const filtered = projects.filter(p=> (activeTag==='All' || p.tags.includes(activeTag)) && (p.title.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q) || p.tags.join(' ').toLowerCase().includes(q)) );
+        if(filtered.length===0){ projectList.innerHTML = '<div class="muted">No results</div>'; return; }
+
+        filtered.forEach(p=>{
+          const card = document.createElement('div');
+          card.className = 'project-card';
+          card.tabIndex = 0;
+          card.innerHTML = `<img class="project-thumb" src="${p.img}" alt="${p.title}"/><div class="project-info"><h4>${p.title}</h4><p class="muted">${p.desc}</p><div class="tags" style="margin-top:8px">${p.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div></div>`;
+          card.addEventListener('click', ()=> openModal(p));
+          card.addEventListener('keypress', (e)=>{ if(e.key==='Enter') openModal(p); });
+          projectList.appendChild(card);
+        });
+      }
+
+      renderTags();
+      renderProjects();
+
+      // search hookup
+      // FIXED search hookup — ensures search works even after layout render
+  setTimeout(() => {
+    const search = $id('searchInput');
+    if (search) {
+      let timeout = null;
+      search.addEventListener('input', () => {
+        clearTimeout(timeout);
+        timeout = setTimeout(() => renderProjects(), 150);
+      });
+    }
+  }, 50);
+
+
+      // modal helpers
+      const modal = $id('modal'), closeBtn = $id('closeModal');
+      const modalImg = $id('modalImg'), modalTitle = $id('modalTitle'), modalDesc = $id('modalDesc'), modalTags = $id('modalTags'), modalRepo = $id('modalRepo');
+
+      function openModal(p){
+        if(!modal) return;
+        modalTitle.textContent = p.title || '';
+        modalDesc.textContent = p.desc || '';
+        modalImg.src = p.img || '';
+        modalTags.innerHTML = (p.tags||[]).map(t=>`<span class="tag">${t}</span>`).join('');
+        modalRepo.href = p.repo || '#';
+        modal.classList.add('visible');
+        modal.setAttribute('aria-hidden','false');
+      }
+      function closeModal(){
+        if(!modal) return;
+        modal.classList.remove('visible');
+        modal.setAttribute('aria-hidden','true');
+      }
+
+      // close handlers
+      if(closeBtn) closeBtn.addEventListener('click', closeModal);
+      if(modal){
+        modal.addEventListener('click',(e)=>{ if(e.target===modal) closeModal(); });
+        document.addEventListener('keydown',(e)=>{ if(e.key==='Escape') closeModal(); });
+      }
+    }
+
+    // resume download button
+    function setupResume(){
+      const btn = $id('downloadResume');
+      if(!btn) return;
+
+      btn.addEventListener('click', () => {
+        const url = 'https://drive.google.com/uc?export=download&id=11q_R7ru2ZWxTNf1Fz1q9mtL_YiYX4B0v';
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = "Meenakshi_Verma_Resume.pdf";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+      });
+    }
+
+    // init
+    document.addEventListener('DOMContentLoaded', ()=>{
+      try{
+        renderLayout();
+        setupProjects();
+        setupResume();
+        $id('year').textContent = new Date().getFullYear();
+      }catch(err){
+        console.error('Initialization error',err);
+      }
+    });
+  })();
+  </script>
+</body>
+</html>
